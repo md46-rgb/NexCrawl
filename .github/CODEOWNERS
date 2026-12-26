@@ -1,8 +1,8 @@
-# Repository maintainers.
-* @SGavrl @h4ckf0r0day
+# Repository maintainers. Modified in the NexCrawl fork.
+* @md46-rgb
 
 # Keep security-sensitive automation explicit even if more owners are added later.
-/.github/CODEOWNERS @SGavrl @h4ckf0r0day
-/.github/workflows/ @SGavrl @h4ckf0r0day
-/scripts/ci/ @SGavrl @h4ckf0r0day
-/deny.toml @SGavrl @h4ckf0r0day
+/.github/CODEOWNERS @md46-rgb
+/.github/workflows/ @md46-rgb
+/scripts/ci/ @md46-rgb
+/deny.toml @md46-rgb
