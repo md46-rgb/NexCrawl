@@ -18,6 +18,7 @@
 
 - New name and a shorter README (`README.md` was modified from the original)
 - Added a Bengali quick-start guide (`docs/README.bn.md`)
+- Added ready-to-run Python scripts in [`examples/`](examples/README.md): scrape pages to CSV, and watch a page for changes
 - Repository maintainer set to md46-rgb (`.github/CODEOWNERS`)
 
 The engine code is unchanged from Obscura.

@@ -45,6 +45,18 @@ obscura serve --port 9222
 }
 ```
 
+## রেডিমেড স্ক্রিপ্ট
+
+[`examples`](../examples/README.md) ফোল্ডারে দুটি Python স্ক্রিপ্ট আছে:
+
+```bash
+# অনেকগুলো পেজের তথ্য একটি CSV ফাইলে সেভ করুন (Excel-এ খোলা যায়)
+python examples/scrape_to_csv.py urls.txt -o pages.csv
+
+# কোনো পেজ বা দাম বদলালে জানুন
+python examples/watch_page.py https://example.com --selector ".price"
+```
+
 বিস্তারিত ইংরেজিতে: [README](../README.md)
 
 লাইসেন্স: [Apache 2.0](../LICENSE)
