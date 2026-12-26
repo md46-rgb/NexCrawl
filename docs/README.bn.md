@@ -10,6 +10,26 @@ NexCrawl হলো [Obscura](https://github.com/h4ckf0r0day/obscura)-র এক�
 2. ফাইলটি এক্সট্র্যাক্ট করুন। ভেতরের DLL ফাইলগুলো একই ফোল্ডারে রাখুন।
 3. ফোল্ডারটি PATH-এ যোগ করুন।
 
+## Android, Linux ও macOS-এ এক কমান্ডে সেটআপ
+
+Android-এ আগে [Termux](https://github.com/termux/termux-app#installation) ইনস্টল করুন (64-bit ফোন লাগবে)। তারপর টার্মিনালে চালান:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.sh | sh
+```
+
+Android সাপোর্ট এখনো পরীক্ষামূলক।
+
+## iPhone ও iPad
+
+iOS-এ ইঞ্জিনটি ফোনের ভেতরে চলে না। Safari-তে GitHub-এ লগইন করে [Codespaces](https://codespaces.new/md46-rgb/NexCrawl) খুলুন, সেখানে একটি ক্লাউড টার্মিনালে NexCrawl সেটআপ হয়ে যাবে।
+
+## AI দিয়ে সেটআপ
+
+টার্মিনাল আছে এমন AI-কে (যেমন Claude Code, Codex, Gemini CLI) এই মেসেজটি দিন:
+
+> Read https://github.com/md46-rgb/NexCrawl/blob/main/AI-SETUP.md, set up NexCrawl on this device, and check that it works.
+
 ## প্রথম ব্যবহার
 
 ```bash

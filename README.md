@@ -19,11 +19,22 @@
 - New name and a shorter README (`README.md` was modified from the original)
 - Added a Bengali quick-start guide (`docs/README.bn.md`)
 - Added ready-to-run Python scripts in [`examples/`](examples/README.md): scrape pages to CSV, and watch a page for changes
+- Added a one-command installer (`setup.sh`), a Codespaces setup, and a guide for AI agents ([`AI-SETUP.md`](AI-SETUP.md))
 - Repository maintainer set to md46-rgb (`.github/CODEOWNERS`)
 
 The engine code is unchanged from Obscura.
 
 ## Install
+
+### One command (Linux, macOS, WSL, Android with Termux)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.sh | sh
+```
+
+It downloads the official Obscura release, checks its SHA-256 and installs it. Android support is experimental.
+
+**iPhone or iPad:** use a [cloud terminal in Safari](AI-SETUP.md#iphone-and-ipad). **Using an AI agent?** Give it [AI-SETUP.md](AI-SETUP.md).
 
 ### Download
 
