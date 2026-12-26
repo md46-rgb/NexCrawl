@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="NexCrawl: a lightweight headless browser for AI agents and web scraping">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1222"/><stop offset="1" stop-color="#12304a"/></linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+  </defs>
+  <style>
+    .s{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .m{font-family:ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;font-size:19px}
+    .c{animation:b 1.2s steps(1) infinite}
+    @keyframes b{50%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){.c{animation:none}}
+  </style>
+  <rect width="1200" height="360" rx="20" fill="url(#bg)"/>
+  <g stroke="#38bdf8" stroke-opacity=".16" stroke-width="1.5" fill="none">
+    <path d="M0 330 60 290 260 320 420 280 560 360M60 290 30 110 0 90M30 110 230 40 210 0M260 320 250 360"/>
+  </g>
+  <g fill="#34d399" fill-opacity=".45"><circle cx="60" cy="290" r="4"/><circle cx="30" cy="110" r="4"/><circle cx="230" cy="40" r="4"/><circle cx="260" cy="320" r="4"/><circle cx="420" cy="280" r="4"/></g>
+  <text x="64" y="160" class="s" font-size="84" font-weight="800" fill="#f8fafc">Nex<tspan fill="url(#ac)">Crawl</tspan></text>
+  <text x="68" y="212" class="s" font-size="25" fill="#cbd5e1">Lightweight headless browser</text>
+  <text x="68" y="246" class="s" font-size="25" fill="#cbd5e1">for AI agents and web scraping</text>
+  <g transform="translate(600 64)">
+    <rect width="536" height="232" rx="14" fill="#050a14" stroke="#334155"/>
+    <circle cx="26" cy="24" r="6" fill="#64748b"/><circle cx="48" cy="24" r="6" fill="#64748b"/><circle cx="70" cy="24" r="6" fill="#64748b"/>
+    <text x="24" y="78" class="m" fill="#e2e8f0"><tspan fill="#34d399">$</tspan> obscura fetch https://example.com \</text>
+    <text x="24" y="106" class="m" fill="#e2e8f0">    --eval <tspan fill="#7dd3fc">"document.title"</tspan></text>
+    <text x="24" y="146" class="m" fill="#94a3b8">Example Domain</text>
+    <text x="24" y="190" class="m" fill="#34d399">$</text>
+    <rect class="c" x="48" y="174" width="11" height="21" fill="#e2e8f0"/>
+  </g>
+</svg>

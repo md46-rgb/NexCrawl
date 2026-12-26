@@ -12,7 +12,7 @@ The AI needs a **terminal** (Claude Code, Codex, Gemini CLI, Copilot and similar
 
 | Device | Where it runs |
 |--------|---------------|
-| Windows | WSL, or the [Windows zip](README.md#windows) |
+| Windows | PowerShell |
 | macOS, Linux | The terminal |
 | Android | [Termux](https://github.com/termux/termux-app#installation) (64-bit ARM phones) |
 | iPhone, iPad | A cloud terminal in Safari, see below. iOS does not let the engine run on the phone itself. |
@@ -33,7 +33,13 @@ GitHub gives personal accounts a monthly free Codespaces allowance. Stop the cod
    curl -fsSL https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.sh | sh
    ```
 
-   The default folder is `~/.local/bin`. Add it to `PATH` if the script says so. In Termux the script installs Ubuntu through `proot-distro` and adds an `obscura` command.
+   On Windows, use PowerShell instead:
+
+   ```powershell
+   irm https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.ps1 | iex
+   ```
+
+   The default folder is `~/.local/bin`, or `%LOCALAPPDATA%\NexCrawl\bin` on Windows, where the script also adds it to the user's `PATH`. On other systems, add it to `PATH` if the script says so. In Termux the script installs Ubuntu through `proot-distro` and adds an `obscura` command.
 
 2. Check it:
 
@@ -73,4 +79,4 @@ More: [CLI reference](docs/CLI-reference.md), [MCP server](docs/Use-the-MCP-serv
 
 ## Status
 
-`setup.sh` is new. The Android path has not been tested on a real phone yet. Please open a pull request if you find a problem.
+The installers are new. `setup.sh` is tested on Linux. macOS, Codespaces, Android phones and `setup.ps1` on a real Windows PC are not tested yet. Please open a pull request if you find a problem.

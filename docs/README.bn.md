@@ -6,9 +6,13 @@ NexCrawl হলো [Obscura](https://github.com/h4ckf0r0day/obscura)-র এক�
 
 ## Windows-এ ইনস্টল
 
-1. [Obscura Releases](https://github.com/h4ckf0r0day/obscura/releases) থেকে `obscura-x86_64-windows.zip` নামান (শুধু 64-bit)।
-2. ফাইলটি এক্সট্র্যাক্ট করুন। ভেতরের DLL ফাইলগুলো একই ফোল্ডারে রাখুন।
-3. ফোল্ডারটি PATH-এ যোগ করুন।
+PowerShell খুলে এই কমান্ডটি চালান। Administrator লাগবে না:
+
+```powershell
+irm https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.ps1 | iex
+```
+
+নিজে হাতে করতে চাইলে [Obscura Releases](https://github.com/h4ckf0r0day/obscura/releases) থেকে `obscura-x86_64-windows.zip` নামিয়ে এক্সট্র্যাক্ট করুন, তারপর ফোল্ডারটি PATH-এ যোগ করুন।
 
 ## Android, Linux ও macOS-এ এক কমান্ডে সেটআপ
 

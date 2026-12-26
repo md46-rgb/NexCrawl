@@ -55,7 +55,7 @@ setup_native() {
     case "$(uname -s)" in
         Linux) os=linux ;;
         Darwin) os=macos ;;
-        *) die "this system is not supported here. On Windows, use WSL or the zip from the README." ;;
+        *) die "this system is not supported here. On Windows, use setup.ps1 in PowerShell." ;;
     esac
     case "$(uname -m)" in
         x86_64|amd64) arch=x86_64 ;;

@@ -1,42 +1,93 @@
-# NexCrawl
+<p align="center">
+  <img src="assets/nexcrawl-banner.svg" alt="NexCrawl: a lightweight headless browser for AI agents and web scraping" width="100%">
+</p>
 
-**Lightweight open-source headless browser for web scraping and AI agents. Written in Rust, works with Puppeteer, Playwright and MCP.**
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-34d399?style=for-the-badge" alt="License: Apache 2.0"></a>
+  <img src="https://img.shields.io/badge/built_with-Rust-f97316?style=for-the-badge&logo=rust&logoColor=white" alt="Built with Rust">
+  <a href="AI-SETUP.md"><img src="https://img.shields.io/badge/MCP-ready-38bdf8?style=for-the-badge&logo=modelcontextprotocol&logoColor=white" alt="MCP ready"></a>
+  <a href="https://github.com/h4ckf0r0day/obscura"><img src="https://img.shields.io/badge/fork_of-Obscura-64748b?style=for-the-badge&logo=github&logoColor=white" alt="Fork of Obscura"></a>
+</p>
 
-> **NexCrawl is an unofficial fork of [Obscura](https://github.com/h4ckf0r0day/obscura) by h4ckf0r0day**, maintained by [md46-rgb](https://github.com/md46-rgb). The browser engine is their work. The commands are still named `obscura`, and the download links below point to the official Obscura releases.
+<p align="center">
+  <b>Open web pages, run their JavaScript, and get text, links, screenshots and PDFs. No Chrome needed.</b>
+</p>
 
-[English](#install) | [বাংলা গাইড](docs/README.bn.md)
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="AI-SETUP.md">Set up with AI</a> ·
+  <a href="examples/README.md">Examples</a> ·
+  <a href="docs/README.md">Docs</a> ·
+  <a href="docs/README.bn.md">বাংলা গাইড</a>
+</p>
+
+## Runs on
+
+<table align="center">
+  <tr>
+    <td align="center" width="150"><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/windows11/windows11-original.svg" width="44" height="44" alt="Windows"><br><b>Windows</b><br><sub>PowerShell</sub></td>
+    <td align="center" width="150"><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/linux/linux-original.svg" width="44" height="44" alt="Linux"><br><b>Linux</b><br><sub>Terminal</sub></td>
+    <td align="center" width="150"><img src="https://cdn.simpleicons.org/apple/888888" width="44" height="44" alt="macOS"><br><b>macOS</b><br><sub>Terminal</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="150"><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/android/android-original.svg" width="44" height="44" alt="Android"><br><b>Android</b><br><sub>Termux (beta)</sub></td>
+    <td align="center" width="150"><img src="https://cdn.simpleicons.org/ios/888888" width="44" height="44" alt="iPhone, iPad"><br><b>iPhone, iPad</b><br><sub>Cloud terminal</sub></td>
+    <td align="center" width="150"><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/docker/docker-original.svg" width="44" height="44" alt="Docker"><br><b>Docker</b><br><sub>Obscura image</sub></td>
+  </tr>
+</table>
+
+## Works with
+
+<table align="center">
+  <tr>
+    <td align="center" width="150"><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/puppeteer/puppeteer-original.svg" width="44" height="44" alt="Puppeteer"><br><b>Puppeteer</b><br><sub>CDP</sub></td>
+    <td align="center" width="150"><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/playwright/playwright-original.svg" width="44" height="44" alt="Playwright"><br><b>Playwright</b><br><sub>CDP</sub></td>
+    <td align="center" width="150"><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/python/python-original.svg" width="44" height="44" alt="Python"><br><b>Python</b><br><sub>Ready scripts</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="150"><img src="https://cdn.simpleicons.org/claude/D97757" width="44" height="44" alt="Claude"><br><b>Claude</b><br><sub>MCP</sub></td>
+    <td align="center" width="150"><img src="https://cdn.simpleicons.org/cursor/888888" width="44" height="44" alt="Cursor"><br><b>Cursor</b><br><sub>MCP</sub></td>
+    <td align="center" width="150"><img src="https://cdn.simpleicons.org/modelcontextprotocol/888888" width="44" height="44" alt="MCP"><br><b>Any MCP client</b><br><sub>MCP</sub></td>
+  </tr>
+</table>
+
+> NexCrawl is an unofficial fork of [Obscura](https://github.com/h4ckf0r0day/obscura) by h4ckf0r0day, maintained by [md46-rgb](https://github.com/md46-rgb). The browser engine is their work. The commands are still named `obscura`, and the installers download the official Obscura releases. Product names and logos belong to their owners.
 
 ## Features
 
-- Runs JavaScript through V8, with no Chrome installation needed
-- Chrome DevTools Protocol server for Puppeteer and Playwright
-- Built-in MCP server for Claude Desktop, Cursor and other AI agents
-- Screenshots and PDF export
-- Runs on Windows, Linux and macOS
-
-## What this fork changes
-
-- New name and a shorter README (`README.md` was modified from the original)
-- Added a Bengali quick-start guide (`docs/README.bn.md`)
-- Added ready-to-run Python scripts in [`examples/`](examples/README.md): scrape pages to CSV, and watch a page for changes
-- Added a one-command installer (`setup.sh`), a Codespaces setup, and a guide for AI agents ([`AI-SETUP.md`](AI-SETUP.md))
-- Repository maintainer set to md46-rgb (`.github/CODEOWNERS`)
-
-The engine code is unchanged from Obscura.
+| | |
+|---|---|
+| **Real JavaScript** | Runs pages through V8, with no Chrome installation |
+| **Puppeteer and Playwright** | Connect over the Chrome DevTools Protocol |
+| **AI agents** | Built-in MCP server with browser tools |
+| **Screenshots and PDF** | Capture pages straight from the command line |
+| **Many pages at once** | Scrape a list of URLs in parallel, or [save them to CSV](examples/README.md) |
+| **Page watcher** | [See what changed](examples/README.md#watch-a-page-for-changes) on a page, such as a price |
 
 ## Install
 
-### One command (Linux, macOS, WSL, Android with Termux)
+**Windows** (PowerShell, no administrator rights needed):
+
+```powershell
+irm https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.ps1 | iex
+```
+
+**Linux, macOS, WSL, Android (Termux):**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.sh | sh
 ```
 
-It downloads the official Obscura release, checks its SHA-256 and installs it. Android support is experimental.
+Both download the official Obscura release, check its SHA-256 and install it. Then try:
+
+```bash
+obscura fetch https://example.com --dump text
+```
 
 **iPhone or iPad:** use a [cloud terminal in Safari](AI-SETUP.md#iphone-and-ipad). **Using an AI agent?** Give it [AI-SETUP.md](AI-SETUP.md).
 
-### Download
+### Manual download
 
 Grab the latest binary from [Releases](https://github.com/h4ckf0r0day/obscura/releases):
 
@@ -535,6 +586,16 @@ Optional flags (both transports):
 
 The MCP server exposes still-image and PDF output. Use CDP when you need the
 streaming `Page.startScreencast` protocol.
+
+## What this fork changes
+
+- New name and a shorter README (`README.md` was modified from the original)
+- Added a Bengali quick-start guide (`docs/README.bn.md`)
+- Added ready-to-run Python scripts in [`examples/`](examples/README.md): scrape pages to CSV, and watch a page for changes
+- Added one-command installers (`setup.sh`, and `setup.ps1` for Windows), a Codespaces setup, and a guide for AI agents ([`AI-SETUP.md`](AI-SETUP.md))
+- Repository maintainer set to md46-rgb (`.github/CODEOWNERS`)
+
+The engine code is unchanged from Obscura.
 
 ## License and credits
 
