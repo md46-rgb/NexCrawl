@@ -43,8 +43,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="AI-SETUP.md">Set up with AI</a> ·
   <a href="examples/README.md">Examples</a> ·
-  <a href="docs/README.md">Docs</a> ·
-  <a href="docs/README.bn.md">বাংলা গাইড</a>
+  <a href="docs/README.md">Docs</a>
 </p>
 
 ## Runs on
@@ -341,7 +340,6 @@ More: [full reference](docs/Reference.md), [all docs](docs/README.md).
 ## What this fork changes
 
 - New name and a shorter README (`README.md` was modified from the original)
-- Added a Bengali quick-start guide (`docs/README.bn.md`)
 - Added ready-to-run Python scripts in [`examples/`](examples/README.md): scrape pages to CSV, and watch a page for changes
 - Added one-command installers (`setup.sh`, and `setup.ps1` for Windows), a Codespaces setup, and a guide for AI agents ([`AI-SETUP.md`](AI-SETUP.md))
 - Moved the long reference to [`docs/Reference.md`](docs/Reference.md)

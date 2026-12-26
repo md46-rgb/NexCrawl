@@ -81,7 +81,7 @@ def main():
         sys.exit("obscura did not return results (exit code %d)." % run.returncode)
 
     rows = [to_row(r) for r in results]
-    # utf-8-sig lets Excel show Bengali and other non-English text correctly.
+    # utf-8-sig lets Excel show accented and other non-English text correctly.
     with open(args.output, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, FIELDS, restval="")
         writer.writeheader()
