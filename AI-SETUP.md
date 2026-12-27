@@ -79,4 +79,4 @@ More: [CLI reference](docs/CLI-reference.md), [MCP server](docs/Use-the-MCP-serv
 
 ## Status
 
-The installers are new. `setup.sh` is tested on Linux. macOS, Codespaces, Android phones and `setup.ps1` on a real Windows PC are not tested yet. Please open a pull request if you find a problem.
+The installers are new. `setup.sh` is tested on Linux. The Termux steps are tested in a simulated Termux on a PC, not yet on a real Android phone. The [Installers workflow](.github/workflows/installers.yml) checks Linux, macOS and Windows. Codespaces is not tested yet. Please open a pull request if you find a problem.

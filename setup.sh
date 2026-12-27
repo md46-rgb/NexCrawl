@@ -29,7 +29,9 @@ setup_termux() {
     fi
     if ! proot-distro login "$CONTAINER" -- true >/dev/null 2>&1; then
         say "Installing Ubuntu (this can take a few minutes)..."
+        # The second source is a mirror, for when Docker Hub refuses the download.
         proot-distro install ubuntu:24.04 --name "$CONTAINER" ||
+            proot-distro install public.ecr.aws/docker/library/ubuntu:24.04 --name "$CONTAINER" ||
             die "could not install Ubuntu. Run 'pkg upgrade' to get the newest proot-distro and try again."
     fi
     proot-distro login "$CONTAINER" -- sh -c "

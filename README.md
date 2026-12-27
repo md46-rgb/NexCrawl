@@ -342,6 +342,7 @@ More: [full reference](docs/Reference.md), [all docs](docs/README.md).
 - New name and a shorter README (`README.md` was modified from the original)
 - Added ready-to-run Python scripts in [`examples/`](examples/README.md): scrape pages to CSV, and watch a page for changes
 - Added one-command installers (`setup.sh`, and `setup.ps1` for Windows), a Codespaces setup, and a guide for AI agents ([`AI-SETUP.md`](AI-SETUP.md))
+- Added a workflow that tests the installers on Linux, macOS and Windows, and one that publishes releases with the official Obscura programs
 - Moved the long reference to [`docs/Reference.md`](docs/Reference.md)
 - Repository maintainer set to md46-rgb (`.github/CODEOWNERS`)
 

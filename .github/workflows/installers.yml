@@ -1,0 +1,62 @@
+name: Installers
+
+# Runs setup.sh and setup.ps1 on real machines and checks the installed program.
+on:
+  workflow_dispatch:
+  workflow_call:
+  pull_request:
+    paths: ['setup.sh', 'setup.ps1', '.github/workflows/installers.yml']
+  push:
+    branches: [main]
+    paths: ['setup.sh', 'setup.ps1', '.github/workflows/installers.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-22.04-arm, macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install
+        run: sh setup.sh
+      - name: Check
+        run: |
+          out="$("$HOME/.local/bin/obscura" fetch https://example.com --eval "document.title")"
+          echo "$out"
+          test "$(printf '%s\n' "$out" | tail -n 1)" = "Example Domain"
+
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install and check (Windows PowerShell 5.1)
+        if: matrix.shell == 'powershell'
+        shell: powershell
+        run: |
+          Get-Content -Raw ./setup.ps1 | Invoke-Expression
+          $out = @(obscura fetch https://example.com --eval "document.title")
+          $out
+          if ($out[-1] -ne 'Example Domain') { throw 'Unexpected page title.' }
+      - name: Install and check (PowerShell 7)
+        if: matrix.shell == 'pwsh'
+        shell: pwsh
+        run: |
+          Get-Content -Raw ./setup.ps1 | Invoke-Expression
+          $out = @(obscura fetch https://example.com --eval "document.title")
+          $out
+          if ($out[-1] -ne 'Example Domain') { throw 'Unexpected page title.' }
