@@ -39,7 +39,7 @@ GitHub gives personal accounts a monthly free Codespaces allowance. Stop the cod
    irm https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.ps1 | iex
    ```
 
-   The default folder is `~/.local/bin`, or `%LOCALAPPDATA%\NexCrawl\bin` on Windows, where the script also adds it to the user's `PATH`. On other systems, add it to `PATH` if the script says so. In Termux the script installs Ubuntu through `proot-distro` and adds an `obscura` command.
+   The default folder is `~/.local/bin`, or `%LOCALAPPDATA%\NexCrawl\bin` on Windows, where the script also adds it to the user's `PATH`. On other systems the script adds it to your shell profile, and prints a line to run for the terminal that is already open. Set `OBSCURA_NO_PATH=1` to skip that. In Termux the script installs Ubuntu through `proot-distro` and adds an `obscura` command. On a fresh Termux this downloads about 240 MB, so use Wi-Fi if mobile data is limited.
 
 2. Check it:
 
@@ -79,4 +79,4 @@ More: [CLI reference](docs/CLI-reference.md), [MCP server](docs/Use-the-MCP-serv
 
 ## Status
 
-The installers are new. `setup.sh` is tested on Linux. macOS, Codespaces, Android phones and `setup.ps1` on a real Windows PC are not tested yet. Please open a pull request if you find a problem.
+The installers are new. `setup.sh` is tested on Linux. On Android it is tested on one real 64-bit ARM phone with Termux (install, page text, JavaScript and a screenshot, December 2026). The [Installers workflow](.github/workflows/installers.yml) checks Linux, macOS and Windows. Codespaces is not tested yet. Please open a pull request if you find a problem.
