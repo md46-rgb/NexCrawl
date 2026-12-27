@@ -335,7 +335,7 @@ More: [full reference](docs/Reference.md), [all docs](docs/README.md).
 | Windows | 64-bit Windows |
 | Linux | glibc 2.35 or newer, such as Ubuntu 22.04 or Debian 12 |
 | macOS | Apple Silicon or Intel |
-| Android | 64-bit ARM phone with Termux (experimental) |
+| Android | 64-bit ARM phone with Termux (beta, first setup downloads about 240 MB) |
 
 ## What this fork changes
 
