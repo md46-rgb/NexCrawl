@@ -420,5 +420,12 @@ jobs:
 
           The programs are the official [Obscura $OBSCURA_TAG](https://github.com/h4ckf0r0day/obscura/releases/tag/$OBSCURA_TAG) files by h4ckf0r0day, unchanged. NexCrawl is an unofficial fork. Check a download with \`sha256sum --ignore-missing -c SHA256SUMS\`.
           NOTES
-          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --title "NexCrawl ${GITHUB_REF_NAME#nexcrawl-}" --notes-file notes.md
+          # A release made on the GitHub website already exists at this point.
+          title="NexCrawl ${GITHUB_REF_NAME#nexcrawl-}"
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$title" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+              --verify-tag --title "$title" --notes-file notes.md
+          fi
