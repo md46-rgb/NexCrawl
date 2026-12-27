@@ -39,7 +39,7 @@ GitHub gives personal accounts a monthly free Codespaces allowance. Stop the cod
    irm https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.ps1 | iex
    ```
 
-   The default folder is `~/.local/bin`, or `%LOCALAPPDATA%\NexCrawl\bin` on Windows, where the script also adds it to the user's `PATH`. On other systems, add it to `PATH` if the script says so. In Termux the script installs Ubuntu through `proot-distro` and adds an `obscura` command. On a fresh Termux this downloads about 240 MB, so use Wi-Fi if mobile data is limited.
+   The default folder is `~/.local/bin`, or `%LOCALAPPDATA%\NexCrawl\bin` on Windows, where the script also adds it to the user's `PATH`. On other systems the script adds it to your shell profile, and prints a line to run for the terminal that is already open. Set `OBSCURA_NO_PATH=1` to skip that. In Termux the script installs Ubuntu through `proot-distro` and adds an `obscura` command. On a fresh Termux this downloads about 240 MB, so use Wi-Fi if mobile data is limited.
 
 2. Check it:
 

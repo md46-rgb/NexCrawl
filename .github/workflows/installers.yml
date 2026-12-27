@@ -26,12 +26,18 @@ jobs:
         with:
           persist-credentials: false
       - name: Install
-        run: sh setup.sh
+        run: |
+          case "$(uname -s)" in Darwin) SHELL=/bin/zsh ;; *) SHELL=/bin/bash ;; esac
+          export SHELL
+          sh setup.sh
       - name: Check
         run: |
           out="$("$HOME/.local/bin/obscura" fetch https://example.com --eval "document.title")"
           echo "$out"
           test "$(printf '%s\n' "$out" | tail -n 1)" = "Example Domain"
+      - name: Check that new terminals find it
+        run: |
+          if [ "$(uname -s)" = Darwin ]; then zsh -ic 'command -v obscura'; else bash -ic 'command -v obscura'; fi
 
   windows:
     strategy:

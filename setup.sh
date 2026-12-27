@@ -1,26 +1,60 @@
 #!/bin/sh
 # NexCrawl setup: installs the official Obscura release for this device.
-# Works on Linux, macOS, WSL and Android (Termux).
+# Works on Linux, macOS, WSL and Android (Termux). In Git Bash on Windows it
+# hands over to setup.ps1.
 #
 #   curl -fsSL https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.sh | sh
+#   wget -qO- https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.sh | sh
 #
 # Options (environment variables):
 #   OBSCURA_INSTALL_DIR   where to put the programs (default: ~/.local/bin)
 #   OBSCURA_RELEASE_URL   where to download from (default: latest Obscura release)
+#   OBSCURA_NO_PATH=1     do not change your shell profile
 set -eu
 
 RELEASE_URL="${OBSCURA_RELEASE_URL:-https://github.com/h4ckf0r0day/obscura/releases/latest/download}"
 SETUP_URL="https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.sh"
+PS1_URL="https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.ps1"
+CLOUD_HELP="Use the free cloud terminal instead: https://codespaces.new/md46-rgb/NexCrawl"
 CONTAINER="nexcrawl"
 
 say() { printf '%s\n' "$*"; }
 die() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
+download() { # URL FILE
+    if have curl; then curl -fsSL --retry 3 -o "$2" "$1"
+    else wget -q -O "$2" "$1"; fi
+}
+
+add_to_path() {
+    dir="$1"
+    case ":$PATH:" in *":$dir:"*) return ;; esac
+    line="export PATH=\"$dir:\$PATH\""
+    if [ "${OBSCURA_NO_PATH:-}" != 1 ]; then
+        case "${SHELL:-}" in
+            */zsh) profile="${ZDOTDIR:-$HOME}/.zshrc" ;;
+            */bash) if [ "$(uname -s)" = Darwin ]; then profile="$HOME/.bash_profile"; else profile="$HOME/.bashrc"; fi ;;
+            */fish) profile="${XDG_CONFIG_HOME:-$HOME/.config}/fish/conf.d/nexcrawl.fish"
+                    line="set -gx PATH \"$dir\" \$PATH" ;;
+            *) profile="$HOME/.profile" ;;
+        esac
+        if grep -qF "$line" "$profile" 2>/dev/null ||
+            { mkdir -p "$(dirname "$profile")" && printf '\n# NexCrawl\n%s\n' "$line" >> "$profile"; } 2>/dev/null; then
+            say "Added to your PATH in $profile. New terminals will find it."
+            say "For this terminal, run:"
+            say "  $line"
+            return
+        fi
+    fi
+    say "Add it to your PATH:"
+    say "  $line"
+}
+
 setup_termux() {
     case "$(uname -m)" in
-        aarch64|arm64) ;;
-        *) die "this phone is not 64-bit ARM, so Obscura cannot run on it." ;;
+        aarch64|arm64|x86_64) ;;
+        *) die "this device is not 64-bit, so Obscura cannot run on it. $CLOUD_HELP" ;;
     esac
     # Obscura needs glibc, which Android does not have, so it runs inside Ubuntu.
     if ! have proot-distro; then
@@ -57,14 +91,20 @@ setup_native() {
     case "$(uname -s)" in
         Linux) os=linux ;;
         Darwin) os=macos ;;
-        *) die "this system is not supported here. On Windows, use setup.ps1 in PowerShell." ;;
+        MINGW*|MSYS*|CYGWIN*)
+            say "Windows found, starting the PowerShell setup..."
+            exec powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "irm $PS1_URL | iex" ;;
+        *) die "this system ($(uname -s)) is not supported. $CLOUD_HELP" ;;
     esac
     case "$(uname -m)" in
         x86_64|amd64) arch=x86_64 ;;
         aarch64|arm64) arch=aarch64 ;;
-        *) die "this processor ($(uname -m)) is not supported." ;;
+        *) die "this processor ($(uname -m)) is not supported. $CLOUD_HELP" ;;
     esac
-    have curl || die "curl is needed. Install it and try again."
+    have curl || have wget || die "curl or wget is needed. Install one and try again."
+    if [ "$os" = linux ] && { ldd --version 2>&1 || true; } | grep -qi musl; then
+        die "this Linux uses musl (such as Alpine), and Obscura needs glibc. $CLOUD_HELP"
+    fi
     if have sha256sum; then sha="sha256sum"; elif have shasum; then sha="shasum -a 256"
     else die "sha256sum or shasum is needed to check the download."; fi
 
@@ -73,9 +113,9 @@ setup_native() {
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
 
-    say "Downloading $file..."
-    curl -fL --retry 3 -o "$tmp/$file" "$RELEASE_URL/$file" || die "download failed."
-    curl -fsSL --retry 3 -o "$tmp/SHA256SUMS" "$RELEASE_URL/SHA256SUMS" || die "checksum download failed."
+    say "Downloading $file (about 70 MB)..."
+    download "$RELEASE_URL/$file" "$tmp/$file" || die "download failed."
+    download "$RELEASE_URL/SHA256SUMS" "$tmp/SHA256SUMS" || die "checksum download failed."
     want="$(awk -v f="$file" '$2 == f || $2 == "*" f { print $1 }' "$tmp/SHA256SUMS")"
     got="$($sha "$tmp/$file" | awk '{ print $1 }')"
     [ -n "$want" ] || die "no checksum listed for $file."
@@ -92,11 +132,8 @@ setup_native() {
     done
 
     say "Installed to $dir"
-    case ":$PATH:" in
-        *":$dir:"*) say "Try: obscura fetch https://example.com --dump text" ;;
-        *) say "Add it to your PATH:"
-           say "  export PATH=\"$dir:\$PATH\"" ;;
-    esac
+    add_to_path "$dir"
+    say "Try: obscura fetch https://example.com --dump text"
 }
 
 main() {
