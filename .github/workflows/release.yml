@@ -394,6 +394,8 @@ jobs:
   nexcrawl-installers:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/nexcrawl-v')
     uses: ./.github/workflows/installers.yml
+    with:
+      skip_macos: true
 
   nexcrawl-publish:
     needs: nexcrawl-installers
@@ -414,7 +416,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat > notes.md <<NOTES
-          Ready-to-run downloads for Windows, Linux and macOS, plus the one-command installers. Android phones use the Linux ARM64 file through \`setup.sh\` in Termux (beta).
+          Ready-to-run downloads for Windows, Linux and macOS (beta), plus the one-command installers. Android phones use the Linux ARM64 file through \`setup.sh\` in Termux (beta).
 
           The programs are the official [Obscura $OBSCURA_TAG](https://github.com/h4ckf0r0day/obscura/releases/tag/$OBSCURA_TAG) files by h4ckf0r0day, unchanged. NexCrawl is an unofficial fork. Check a download with \`sha256sum --ignore-missing -c SHA256SUMS\`.
           NOTES
