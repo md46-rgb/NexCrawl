@@ -4,6 +4,10 @@ name: Installers
 on:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      skip_macos:
+        type: boolean
+        default: false
   pull_request:
     paths: ['setup.sh', 'setup.ps1', '.github/workflows/installers.yml']
   push:
@@ -18,7 +22,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, ubuntu-22.04-arm, macos-latest, macos-15-intel]
+        # Releases skip macOS, because GitHub often has no free macOS machine.
+        os: >-
+          ${{ fromJSON(inputs.skip_macos && '["ubuntu-22.04","ubuntu-22.04-arm"]' ||
+          '["ubuntu-22.04","ubuntu-22.04-arm","macos-latest","macos-15-intel"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -66,3 +73,21 @@ jobs:
           $out = @(obscura fetch https://example.com --eval "document.title")
           $out
           if ($out[-1] -ne 'Example Domain') { throw 'Unexpected page title.' }
+
+  git-bash:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      # setup.sh downloads setup.ps1 from the main branch here.
+      - name: Install from Git Bash
+        shell: bash
+        run: sh setup.sh
+      - name: Check
+        shell: bash
+        run: |
+          out="$("$(cygpath "$LOCALAPPDATA")/NexCrawl/bin/obscura.exe" fetch https://example.com --eval "document.title" | tr -d '\r')"
+          echo "$out"
+          test "$(printf '%s\n' "$out" | tail -n 1)" = "Example Domain"
