@@ -1,10 +1,10 @@
-# NexCrawl setup for Windows PowerShell: installs the official Obscura release.
+# NexPage setup for Windows PowerShell: installs the official Obscura release.
 #
-#   irm https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.ps1 | iex
+#   irm https://raw.githubusercontent.com/md46-rgb/NexPage/main/setup.ps1 | iex
 #
 # No administrator rights needed. Works in Windows PowerShell 5.1 and PowerShell 7.
 # Options (environment variables):
-#   OBSCURA_INSTALL_DIR   where to put the programs (default: %LOCALAPPDATA%\NexCrawl\bin)
+#   OBSCURA_INSTALL_DIR   where to put the programs (default: %LOCALAPPDATA%\NexPage\bin)
 #   OBSCURA_RELEASE_URL   where to download from (default: latest Obscura release)
 #   OBSCURA_NO_PATH=1     do not change your PATH
 
@@ -26,8 +26,8 @@
             $key.Close()
         }
         # Changing any variable this way tells Windows to reload them for new windows.
-        [Environment]::SetEnvironmentVariable('NEXCRAWL_SETUP', '1', 'User')
-        [Environment]::SetEnvironmentVariable('NEXCRAWL_SETUP', $null, 'User')
+        [Environment]::SetEnvironmentVariable('NEXPAGE_SETUP', '1', 'User')
+        [Environment]::SetEnvironmentVariable('NEXPAGE_SETUP', $null, 'User')
     }
 
     if ($env:OS -ne 'Windows_NT') { throw 'This script is for Windows. On Linux, macOS or Android use setup.sh.' }
@@ -36,11 +36,11 @@
     $url = $env:OBSCURA_RELEASE_URL
     if (-not $url) { $url = 'https://github.com/h4ckf0r0day/obscura/releases/latest/download' }
     $dir = $env:OBSCURA_INSTALL_DIR
-    if (-not $dir) { $dir = Join-Path $env:LOCALAPPDATA 'NexCrawl\bin' }
+    if (-not $dir) { $dir = Join-Path $env:LOCALAPPDATA 'NexPage\bin' }
     $file = 'obscura-x86_64-windows.zip'
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-    $tmp = Join-Path ([IO.Path]::GetTempPath()) ('nexcrawl-' + [Guid]::NewGuid().ToString('N'))
+    $tmp = Join-Path ([IO.Path]::GetTempPath()) ('nexpage-' + [Guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $tmp | Out-Null
     try {
         Write-Host "Downloading $file (about 70 MB)..."

@@ -15,9 +15,9 @@ on:
   push:
     tags:
       - 'v*'
-      # Publishes the official Obscura programs, unchanged, with the NexCrawl
+      # Publishes the official Obscura programs, unchanged, with the NexPage
       # installers. Nothing is rebuilt for these tags.
-      - 'nexcrawl-v*'
+      - 'nexpage-v*'
 
 permissions:
   contents: read
@@ -25,7 +25,7 @@ permissions:
 jobs:
   audit:
     name: Audit release dependencies
-    if: ${{ !startsWith(github.ref, 'refs/tags/nexcrawl-') }}
+    if: ${{ !startsWith(github.ref, 'refs/tags/nexpage-') }}
     runs-on: ubuntu-22.04
     timeout-minutes: 20
     steps:
@@ -391,14 +391,14 @@ jobs:
         with:
           files: dist/*
 
-  nexcrawl-installers:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/nexcrawl-v')
+  nexpage-installers:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/nexpage-v')
     uses: ./.github/workflows/installers.yml
     with:
       skip_macos: true
 
-  nexcrawl-publish:
-    needs: nexcrawl-installers
+  nexpage-publish:
+    needs: nexpage-installers
     runs-on: ubuntu-22.04
     timeout-minutes: 15
     permissions:
@@ -418,10 +418,10 @@ jobs:
           cat > notes.md <<NOTES
           Ready-to-run downloads for Windows, Linux and macOS (beta), plus the one-command installers. Android phones use the Linux ARM64 file through \`setup.sh\` in Termux (beta).
 
-          The programs are the official [Obscura $OBSCURA_TAG](https://github.com/h4ckf0r0day/obscura/releases/tag/$OBSCURA_TAG) files by h4ckf0r0day, unchanged. NexCrawl is an unofficial fork. Check a download with \`sha256sum --ignore-missing -c SHA256SUMS\`.
+          The programs are the official [Obscura $OBSCURA_TAG](https://github.com/h4ckf0r0day/obscura/releases/tag/$OBSCURA_TAG) files by h4ckf0r0day, unchanged. NexPage is an unofficial fork. Check a download with \`sha256sum --ignore-missing -c SHA256SUMS\`.
           NOTES
           # A release made on the GitHub website already exists at this point.
-          title="NexCrawl ${GITHUB_REF_NAME#nexcrawl-}"
+          title="NexPage ${GITHUB_REF_NAME#nexpage-}"
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
             gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$title" --notes-file notes.md

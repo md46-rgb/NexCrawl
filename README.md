@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/nexcrawl-banner.svg" alt="NexCrawl: a lightweight headless browser for AI agents and web scraping" width="100%">
+  <img src="assets/nexpage-banner.svg" alt="NexPage: a lightweight headless browser for AI agents and web scraping" width="100%">
 </p>
 
-<h1 align="center">NexCrawl</h1>
+<h1 align="center">NexPage</h1>
 
 <p align="center">
   <b>Open web pages, run their JavaScript, and get text, links, screenshots and PDFs. No Chrome needed.</b>
@@ -76,7 +76,7 @@
   </tr>
 </table>
 
-> NexCrawl is an unofficial fork of [Obscura](https://github.com/h4ckf0r0day/obscura) by h4ckf0r0day, maintained by [md46-rgb](https://github.com/md46-rgb). The browser engine is their work. The commands are still named `obscura`, and the installers download the official Obscura releases. Product names and logos belong to their owners.
+> NexPage is an unofficial fork of [Obscura](https://github.com/h4ckf0r0day/obscura) by h4ckf0r0day, maintained by [md46-rgb](https://github.com/md46-rgb). The browser engine is their work. The commands are still named `obscura`, and the installers download the official Obscura releases. Product names and logos belong to their owners.
 
 ## Features
 
@@ -108,13 +108,13 @@
    **Windows** (PowerShell, no administrator rights needed):
 
    ```powershell
-   irm https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.ps1 | iex
+   irm https://raw.githubusercontent.com/md46-rgb/NexPage/main/setup.ps1 | iex
    ```
 
    **Linux, macOS, WSL, Android (Termux):**
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/md46-rgb/NexPage/main/setup.sh | sh
    ```
 
    > It downloads the official Obscura release, checks its SHA-256 and installs it.
@@ -351,11 +351,11 @@ The engine code is unchanged from Obscura.
 ## Disclaimer
 
 > [!WARNING]
-> Use NexCrawl only on sites you are allowed to access. Follow each site's terms, its robots.txt and the law, and keep the number of parallel requests low. You are responsible for how you use it.
+> Use NexPage only on sites you are allowed to access. Follow each site's terms, its robots.txt and the law, and keep the number of parallel requests low. You are responsible for how you use it.
 
 ## License and credits
 
-NexCrawl is released under the [Apache License 2.0](LICENSE), the same license as Obscura.
+NexPage is released under the [Apache License 2.0](LICENSE), the same license as Obscura.
 The engine was created by [h4ckf0r0day and the Obscura contributors](https://github.com/h4ckf0r0day/obscura).
 This is an unofficial fork; it is not affiliated with or endorsed by the Obscura project.
 

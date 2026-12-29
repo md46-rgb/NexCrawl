@@ -88,6 +88,6 @@ jobs:
       - name: Check
         shell: bash
         run: |
-          out="$("$(cygpath "$LOCALAPPDATA")/NexCrawl/bin/obscura.exe" fetch https://example.com --eval "document.title" | tr -d '\r')"
+          out="$("$(cygpath "$LOCALAPPDATA")/NexPage/bin/obscura.exe" fetch https://example.com --eval "document.title" | tr -d '\r')"
           echo "$out"
           test "$(printf '%s\n' "$out" | tail -n 1)" = "Example Domain"

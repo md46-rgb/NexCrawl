@@ -1,5 +1,5 @@
 #!/bin/sh
-# Collects the files of a NexCrawl release: the official Obscura programs,
+# Collects the files of a NexPage release: the official Obscura programs,
 # checked against their published SHA-256, and the installers.
 #   sh scripts/collect_release.sh v0.2.9 dist
 set -eu
