@@ -1,10 +1,10 @@
 #!/bin/sh
-# NexPage setup: installs the official Obscura release for this device.
+# NexCrawl setup: installs the official Obscura release for this device.
 # Works on Linux, macOS, WSL and Android (Termux). In Git Bash on Windows it
 # hands over to setup.ps1.
 #
-#   curl -fsSL https://raw.githubusercontent.com/md46-rgb/NexPage/main/setup.sh | sh
-#   wget -qO- https://raw.githubusercontent.com/md46-rgb/NexPage/main/setup.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.sh | sh
+#   wget -qO- https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.sh | sh
 #
 # Options (environment variables):
 #   OBSCURA_INSTALL_DIR   where to put the programs (default: ~/.local/bin)
@@ -13,10 +13,10 @@
 set -eu
 
 RELEASE_URL="${OBSCURA_RELEASE_URL:-https://github.com/h4ckf0r0day/obscura/releases/latest/download}"
-SETUP_URL="https://raw.githubusercontent.com/md46-rgb/NexPage/main/setup.sh"
-PS1_URL="https://raw.githubusercontent.com/md46-rgb/NexPage/main/setup.ps1"
-CLOUD_HELP="Use the free cloud terminal instead: https://codespaces.new/md46-rgb/NexPage"
-CONTAINER="nexpage"
+SETUP_URL="https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.sh"
+PS1_URL="https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.ps1"
+CLOUD_HELP="Use the free cloud terminal instead: https://codespaces.new/md46-rgb/NexCrawl"
+CONTAINER="nexcrawl"
 
 say() { printf '%s\n' "$*"; }
 die() { printf 'Error: %s\n' "$*" >&2; exit 1; }
@@ -35,12 +35,12 @@ add_to_path() {
         case "${SHELL:-}" in
             */zsh) profile="${ZDOTDIR:-$HOME}/.zshrc" ;;
             */bash) if [ "$(uname -s)" = Darwin ]; then profile="$HOME/.bash_profile"; else profile="$HOME/.bashrc"; fi ;;
-            */fish) profile="${XDG_CONFIG_HOME:-$HOME/.config}/fish/conf.d/nexpage.fish"
+            */fish) profile="${XDG_CONFIG_HOME:-$HOME/.config}/fish/conf.d/nexcrawl.fish"
                     line="set -gx PATH \"$dir\" \$PATH" ;;
             *) profile="$HOME/.profile" ;;
         esac
         if grep -qF "$line" "$profile" 2>/dev/null ||
-            { mkdir -p "$(dirname "$profile")" && printf '\n# NexPage\n%s\n' "$line" >> "$profile"; } 2>/dev/null; then
+            { mkdir -p "$(dirname "$profile")" && printf '\n# NexCrawl\n%s\n' "$line" >> "$profile"; } 2>/dev/null; then
             say "Added to your PATH in $profile. New terminals will find it."
             say "For this terminal, run:"
             say "  $line"
@@ -73,8 +73,8 @@ setup_termux() {
         export DEBIAN_FRONTEND=noninteractive
         apt-get update
         apt-get install -y curl ca-certificates
-        curl -fsSL '$SETUP_URL' -o /tmp/nexpage-setup.sh
-        OBSCURA_INSTALL_DIR=/usr/local/bin OBSCURA_RELEASE_URL='$RELEASE_URL' sh /tmp/nexpage-setup.sh
+        curl -fsSL '$SETUP_URL' -o /tmp/nexcrawl-setup.sh
+        OBSCURA_INSTALL_DIR=/usr/local/bin OBSCURA_RELEASE_URL='$RELEASE_URL' sh /tmp/nexcrawl-setup.sh
     " || die "setup inside Ubuntu failed."
 
     # A normal 'obscura' command in Termux that runs the one inside Ubuntu.

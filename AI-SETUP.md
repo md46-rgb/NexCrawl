@@ -1,4 +1,4 @@
-# Set up NexPage with an AI
+# Set up NexCrawl with an AI
 
 For people who want to hand this repo to an AI agent, and for the agent itself.
 
@@ -6,9 +6,9 @@ For people who want to hand this repo to an AI agent, and for the agent itself.
 
 Send your AI this message:
 
-> Read https://github.com/md46-rgb/NexPage/blob/main/AI-SETUP.md, set up NexPage on this device, and check that it works.
+> Read https://github.com/md46-rgb/NexCrawl/blob/main/AI-SETUP.md, set up NexCrawl on this device, and check that it works.
 
-The AI needs a **terminal** (Claude Code, Codex, Gemini CLI, Copilot and similar tools have one). A plain chat app that can only read links can explain NexPage but cannot run it.
+The AI needs a **terminal** (Claude Code, Codex, Gemini CLI, Copilot and similar tools have one). A plain chat app that can only read links can explain NexCrawl but cannot run it.
 
 | Device | Where it runs |
 |--------|---------------|
@@ -19,7 +19,7 @@ The AI needs a **terminal** (Claude Code, Codex, Gemini CLI, Copilot and similar
 
 ### iPhone and iPad
 
-1. Sign in to GitHub in Safari and open <https://codespaces.new/md46-rgb/NexPage>.
+1. Sign in to GitHub in Safari and open <https://codespaces.new/md46-rgb/NexCrawl>.
 2. Choose **Create codespace** and wait for the setup to finish.
 3. Use the terminal at the bottom, or install your AI tool there.
 
@@ -30,16 +30,16 @@ GitHub gives personal accounts a monthly free Codespaces allowance. Stop the cod
 1. Install. This downloads the official Obscura release, checks its SHA-256 and installs `obscura` and `obscura-worker`:
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/md46-rgb/NexPage/main/setup.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.sh | sh
    ```
 
    On Windows, use PowerShell instead:
 
    ```powershell
-   irm https://raw.githubusercontent.com/md46-rgb/NexPage/main/setup.ps1 | iex
+   irm https://raw.githubusercontent.com/md46-rgb/NexCrawl/main/setup.ps1 | iex
    ```
 
-   The default folder is `~/.local/bin`, or `%LOCALAPPDATA%\NexPage\bin` on Windows, where the script also adds it to the user's `PATH`. On other systems the script adds it to your shell profile, and prints a line to run for the terminal that is already open. Set `OBSCURA_NO_PATH=1` to skip that. In Termux the script installs Ubuntu through `proot-distro` and adds an `obscura` command. On a fresh Termux this downloads about 240 MB, so use Wi-Fi if mobile data is limited.
+   The default folder is `~/.local/bin`, or `%LOCALAPPDATA%\NexCrawl\bin` on Windows, where the script also adds it to the user's `PATH`. On other systems the script adds it to your shell profile, and prints a line to run for the terminal that is already open. Set `OBSCURA_NO_PATH=1` to skip that. In Termux the script installs Ubuntu through `proot-distro` and adds an `obscura` command. On a fresh Termux this downloads about 240 MB, so use Wi-Fi if mobile data is limited.
 
 2. Check it:
 
